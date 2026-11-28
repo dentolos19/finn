@@ -41,6 +41,7 @@ def transcribe_audio_file(file_path, model="medium", non_english=False):
     os.remove("audio-framed.wav")
     return text
 
+
 # def save_transcription_to_db(text):
 #     """
 #     Save transcription to SQLite3 database.
@@ -63,6 +64,7 @@ def transcribe_audio_file(file_path, model="medium", non_english=False):
 #     # Commit changes and close connection
 #     conn.commit()
 #     conn.close()
+
 
 def main(data: str):
     # file_path = r"C:\\Users\\haoha\\OneDrive\\Desktop\\personal\\Projects\\Hackathons\\hacksingapore 2024\\fin siri\\transcribeaudio1.mp3"

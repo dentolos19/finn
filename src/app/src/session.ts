@@ -1,8 +1,8 @@
 "use server";
 
-import { SignJWT, jwtVerify } from "jose";
+import { jwtVerify, SignJWT } from "jose";
 import { cookies } from "next/headers";
-import { NextResponse, type NextRequest } from "next/server";
+import { type NextRequest, NextResponse } from "next/server";
 
 const expirationTime = 10 * 60; // 10 minutes in seconds
 const signingKey = new TextEncoder().encode("hacksg2024");

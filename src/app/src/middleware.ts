@@ -1,5 +1,6 @@
-import { getSession, updateSession } from "@/session";
-import { NextResponse, type NextRequest } from "next/server";
+import { type NextRequest, NextResponse } from "next/server";
+
+import { getSession, updateSession } from "#/session";
 
 export async function middleware(req: NextRequest) {
   const path = req.nextUrl.pathname;

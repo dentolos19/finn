@@ -1,4 +1,3 @@
-import { deleteSession } from "@/session";
 import HelpIcon from "@mui/icons-material/Help";
 import HistoryIcon from "@mui/icons-material/History";
 import LogoutIcon from "@mui/icons-material/Logout";
@@ -18,6 +17,8 @@ import {
 } from "@mui/material";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+
+import { deleteSession } from "#/session";
 
 export default function HeaderPanel(props: { onHelp?: () => void }) {
   const router = useRouter();

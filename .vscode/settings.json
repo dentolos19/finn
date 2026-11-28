@@ -1,4 +1,4 @@
 {
-  "python.defaultInterpreterPath": "src/server/.venv/Scripts/python.exe",
-  "python.analysis.extraPaths": ["src/server"]
+  "python.analysis.extraPaths": ["src/server"],
+  "python.defaultInterpreterPath": "${workspaceFolder}/src/server/.venv/bin/python"
 }

@@ -1,21 +1,23 @@
-# Editor configurations
-.vs/
-.idea/
-
-# Environment files
-.venv/
-__pycache__/
-
-# User files
-.env*
-!.env*.template
-
-# Project files
-models/
-audio.wav
-audio-framed.wav
-
-# Miscellaneous files
+*.d.ts
+*.tsbuildinfo
 .DS_Store
+.env*
+.idea/
+.next/
+.playwright-cli/
+.ruff_cache/
+.tmp/
+.venv/
+.vs/
+/audio-framed.wav
+/audio.wav
+/audio.webm
+/models/
+/nlp/trained_model/
 Desktop.ini
 Thumbs.db
+__pycache__/
+node_modules/
+
+!.env*.template
+!.gitkeep

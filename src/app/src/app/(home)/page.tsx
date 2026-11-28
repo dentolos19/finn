@@ -1,13 +1,5 @@
 "use client";
 
-import HeaderPanel from "@/app/(home)/components/header-panel";
-import MessageContainer from "@/app/(home)/components/message-container";
-import StoryGrid from "@/app/(home)/components/story-grid";
-import StoryPanel from "@/app/(home)/components/story-panel";
-import AnimatedBox from "@/components/animated-box";
-import storyboard from "@/data/storyboard.json";
-import { transcribeAudio } from "@/interface";
-import { delay } from "@/utils";
 import AttachFileIcon from "@mui/icons-material/AttachFile";
 import CloseIcon from "@mui/icons-material/Close";
 import HearingIcon from "@mui/icons-material/Hearing";
@@ -28,6 +20,15 @@ import {
 import { AnimatePresence } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { useAudioRecorder } from "react-audio-voice-recorder";
+
+import HeaderPanel from "#/app/(home)/components/header-panel";
+import MessageContainer from "#/app/(home)/components/message-container";
+import StoryGrid from "#/app/(home)/components/story-grid";
+import StoryPanel from "#/app/(home)/components/story-panel";
+import AnimatedBox from "#/components/animated-box";
+import storyboard from "#/data/storyboard.json";
+import { transcribeAudio } from "#/interface";
+import { delay } from "#/utils";
 
 export default function Page() {
   const messagesRef = useRef<HTMLDivElement>(null);

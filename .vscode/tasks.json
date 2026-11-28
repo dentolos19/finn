@@ -4,9 +4,10 @@
     {
       "label": "Setup",
       "type": "shell",
-      "command": "pwsh",
-      "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}/setup.ps1"],
-      "problemMatcher": []
+      "command": "just setup",
+      "presentation": {
+        "close": true
+      }
     }
   ]
 }

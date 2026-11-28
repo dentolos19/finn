@@ -1,9 +1,10 @@
-import AnimatedBox from "@/components/animated-box";
-import theme from "@/theme";
 import VolumeUpIcon from "@mui/icons-material/VolumeUp";
 import { Paper, Typography } from "@mui/material";
 import { useState } from "react";
 import { BeatLoader } from "react-spinners";
+
+import AnimatedBox from "#/components/animated-box";
+import theme from "#/theme";
 
 export default function MessageContainer(props: { type: "bot" | "user"; message: string; isLoading?: boolean }) {
   const [isSpeaking, setIsSpeaking] = useState(false);

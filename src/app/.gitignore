@@ -1,28 +1,23 @@
-# Editor configurations
-.vs/
-.idea/
-
-# Environment files
-.vercel/
-.next/
-.open-next/
-.wrangler/
-node_modules/
-*.d*
-
-# User files
-.env*
-!.env*.template
-
-# Project files
-public/workbox-*.js
-public/workbox-*.js.map
-public/sw.js
-public/sw.js.map
-public/worker-*.js
-
-# Miscellaneous files
+*.d.ts
+*.tsbuildinfo
 .DS_Store
+.env*
+.idea/
+.next/
+.playwright-cli/
+.ruff_cache/
+.tmp/
+.venv/
+.vs/
+/public/sw.js
+/public/sw.js.map
+/public/workbox-*.js
+/public/workbox-*.js.map
+/public/worker-*.js
 Desktop.ini
 Thumbs.db
+__pycache__/
+node_modules/
+
+!.env*.template
 !.gitkeep

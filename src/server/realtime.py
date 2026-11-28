@@ -21,14 +21,41 @@ def main(
     default_microphone=None,
 ):
     parser = argparse.ArgumentParser()
-    parser.add_argument("--model", default="medium", help="Model to use", choices=["tiny", "base", "small", "medium", "large"])
-    parser.add_argument("--non_english", action="store_true", help="Don't use the english model.")
-    parser.add_argument("--energy_threshold", default=1000, help="Energy level for mic to detect.", type=int)
-    parser.add_argument("--record_timeout", default=8, help="How real time the recording is in seconds.", type=float)
-    parser.add_argument("--phrase_timeout", default=8, help="How much empty space between recordings before we consider it a new line in the transcription.", type=float)
+    parser.add_argument(
+        "--model",
+        default="medium",
+        help="Model to use",
+        choices=["tiny", "base", "small", "medium", "large"],
+    )
+    parser.add_argument(
+        "--non_english", action="store_true", help="Don't use the english model."
+    )
+    parser.add_argument(
+        "--energy_threshold",
+        default=1000,
+        help="Energy level for mic to detect.",
+        type=int,
+    )
+    parser.add_argument(
+        "--record_timeout",
+        default=8,
+        help="How real time the recording is in seconds.",
+        type=float,
+    )
+    parser.add_argument(
+        "--phrase_timeout",
+        default=8,
+        help="How much empty space between recordings before we consider it a new line in the transcription.",
+        type=float,
+    )
 
     if "linux" in platform:
-        parser.add_argument("--default_microphone", default="pulse", help="Default microphone name for SpeechRecognition. Run this with 'list' to view available Microphones.", type=str)
+        parser.add_argument(
+            "--default_microphone",
+            default="pulse",
+            help="Default microphone name for SpeechRecognition. Run this with 'list' to view available Microphones.",
+            type=str,
+        )
 
     # The last time a recording was retrieved from the queue.
     phrase_time = None
@@ -61,7 +88,9 @@ def main(
         source = sr.Microphone(device_index=1, sample_rate=16000)
 
     DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
-    print("Using GPU to run whisper!") if torch.cuda.is_available() else print("Using CPU to run whisper!")
+    print("Using GPU to run whisper!") if torch.cuda.is_available() else print(
+        "Using CPU to run whisper!"
+    )
 
     if model != "large" and not non_english:
         model = model + ".en"
@@ -83,7 +112,9 @@ def main(
 
     # Create a background thread that will pass us raw audio bytes.
     # We could do this manually but SpeechRecognizer provides a nice helper.
-    recorder.listen_in_background(source, record_callback, phrase_time_limit=record_timeout)
+    recorder.listen_in_background(
+        source, record_callback, phrase_time_limit=record_timeout
+    )
 
     # Cue the user that we're ready to go.
     print("Model loaded.\n")
@@ -99,7 +130,9 @@ def main(
                 phrase_complete = False
                 # If enough time has passed between recordings, consider the phrase complete.
                 # Clear the current working audio buffer to start over with the new data.
-                if phrase_time and now - phrase_time > timedelta(seconds=phrase_timeout):
+                if phrase_time and now - phrase_time > timedelta(
+                    seconds=phrase_timeout
+                ):
                     phrase_complete = True
                 # This is the last time we received new audio data from the queue.
                 phrase_time = now
@@ -111,10 +144,15 @@ def main(
                 # Convert in-ram buffer to something the model can use directly without needing a temp file.
                 # Convert data from 16 bit wide integers to floating point with a width of 32 bits.
                 # Clamp the audio stream frequency to a PCM wavelength compatible default of 32768hz max.
-                audio_np = np.frombuffer(audio_data, dtype=np.int16).astype(np.float32) / 32768.0
+                audio_np = (
+                    np.frombuffer(audio_data, dtype=np.int16).astype(np.float32)
+                    / 32768.0
+                )
 
                 # Read the transcription.
-                result = audio_model.transcribe(audio_np, fp16=torch.cuda.is_available())
+                result = audio_model.transcribe(
+                    audio_np, fp16=torch.cuda.is_available()
+                )
                 text = result["text"].strip()
 
                 # Add detected speech to transcrption
@@ -133,7 +171,7 @@ def main(
                 for line in transcription:
                     print(line)
                 # Flush stdout.
-                print("", end="", flush=True)
+                print(end="", flush=True)
             else:
                 # Infinite loops are bad for processors, must sleep.
                 sleep(0.25)

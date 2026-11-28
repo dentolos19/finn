@@ -1,8 +1,9 @@
 "use client";
 
-import { createSession } from "@/session";
 import { Box, Button, Container, Paper, TextField, Typography } from "@mui/material";
 import { useRouter } from "next/navigation";
+
+import { createSession } from "#/session";
 
 export default function Page() {
   const router = useRouter();
